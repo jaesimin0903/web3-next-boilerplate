@@ -6,6 +6,7 @@ import { soneium, soneiumMinato } from "viem/chains";
 export type ChainId = number;
 
 export const CHAINS = [soneium, soneiumMinato] as const;
+export const CHAIN_IDS = CHAINS.map((chain) => chain.id);
 
 /**
  * Zero Address 상수 - 미배포/미사용 컨트랙트 표시용
