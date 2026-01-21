@@ -7,6 +7,8 @@ import { Footer } from "@/components/layout/Footer";
 import { Toaster } from "@/components/ui/sonner";
 import { ModalProvider } from "@/components/modal/ModalProvider";
 
+import { ThemeProvider } from "./ThemeProvider";
+
 export default function Provider({ children }: { children: React.ReactNode }) {
     const [mounted, setMounted] = useState(false);
 
@@ -18,13 +20,20 @@ export default function Provider({ children }: { children: React.ReactNode }) {
 
     return (
         <Web3Provider>
-            <div className="flex flex-col min-h-screen">
-                <Header />
-                <main className="relative flex flex-col flex-1">{children}</main>
-                <Footer />
-            </div>
-            <Toaster />
-            <ModalProvider />
+            <ThemeProvider
+                attribute="class"
+                defaultTheme="system"
+                enableSystem
+                disableTransitionOnChange
+            >
+                <div className="flex flex-col min-h-screen">
+                    <Header />
+                    <main className="relative flex flex-col flex-1">{children}</main>
+                    <Footer />
+                </div>
+                <Toaster />
+                <ModalProvider />
+            </ThemeProvider>
         </Web3Provider>
     );
 }

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { ConnectButton } from "@rainbow-me/rainbowkit";
+import { ThemeToggle } from "@/components/ui/theme-toggle";
 
 export function Header() {
     return (
@@ -29,6 +30,7 @@ export function Header() {
                 </nav>
 
                 <div className="flex items-center space-x-4">
+                    <ThemeToggle />
                     <ConnectButton chainStatus="icon" showBalance={false} />
                 </div>
             </div>
