@@ -2,17 +2,16 @@ import { create } from "zustand";
 import { devtools, persist } from "zustand/middleware";
 
 interface AppState {
-  // Example state - customize as needed
-  theme: "light" | "dark";
-  setTheme: (theme: "light" | "dark") => void;
+  isInitialized: boolean;
+  setInitialized: (value: boolean) => void;
 }
 
 export const useAppStore = create<AppState>()(
   devtools(
     persist(
       (set) => ({
-        theme: "light",
-        setTheme: (theme) => set({ theme }),
+        isInitialized: false,
+        setInitialized: (value) => set({ isInitialized: value }),
       }),
       {
         name: "app-storage",

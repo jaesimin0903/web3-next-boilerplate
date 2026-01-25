@@ -1,7 +1,7 @@
 import { CHAIN_IDS } from "@/contracts/contract";
 import { useCallback, useEffect, useRef } from "react";
 
-import type { Abi } from "viem";
+import type { Abi, TransactionReceipt } from "viem";
 import { useAccount, useChainId, useWaitForTransactionReceipt, useWriteContract } from "wagmi";
 
 type WriteContractArgs = Parameters<ReturnType<typeof useWriteContract>["writeContract"]>[0];
@@ -11,7 +11,7 @@ type UseWriteWithReceiptConfig = {
   address?: WriteContractArgs["address"];
   abi: Abi;
   functionName: WriteContractArgs["functionName"];
-  onSuccess?: (params: { transactionHash: `0x${string}`; receipt: unknown }) => void;
+  onSuccess?: (params: { transactionHash: `0x${string}`; receipt: TransactionReceipt }) => void;
   onError?: (params: { transactionHash: `0x${string}` | undefined; error: unknown }) => void;
 };
 
@@ -22,7 +22,7 @@ export const useWriteWithReceipt = ({
   onSuccess,
   onError,
 }: UseWriteWithReceiptConfig) => {
-  const {chainId : accountChainId} = useAccount();  
+  const { chainId: accountChainId } = useAccount();
   const chainId = useChainId();
   const { writeContract, data: transactionHash, isPending, error: writeError } = useWriteContract();
 
@@ -49,24 +49,24 @@ export const useWriteWithReceipt = ({
     (args?: WriteContractArgsParams) => {
       if (!(CHAIN_IDS as readonly number[]).includes(chainId)) {
         onErrorRef.current?.({
-          transactionHash: undefined, 
-          error: new Error(`Invalid Chain: Current chain ${chainId} is not in the allowed list`)
+          transactionHash: undefined,
+          error: new Error(`Invalid Chain: Current chain ${chainId} is not in the allowed list`),
         });
         return;
       }
 
       if (!address) {
         onErrorRef.current?.({
-          transactionHash: undefined, 
-          error: new Error(`Invalid Address: Address is undefined`)
+          transactionHash: undefined,
+          error: new Error(`Invalid Address: Address is undefined`),
         });
         return;
       }
 
-      if(chainId !== accountChainId){
+      if (chainId !== accountChainId) {
         onErrorRef.current?.({
-          transactionHash: undefined, 
-          error: new Error(`Wallet is connected to the wrong network. Please switch to ${chainId}`)
+          transactionHash: undefined,
+          error: new Error(`Wallet is connected to the wrong network. Please switch to ${chainId}`),
         });
         return;
       }
@@ -82,7 +82,7 @@ export const useWriteWithReceipt = ({
         onErrorRef.current?.({ transactionHash: undefined, error });
       }
     },
-    [abi, address, functionName, writeContract, chainId]
+    [abi, address, functionName, writeContract, chainId, accountChainId]
   );
 
   useEffect(() => {

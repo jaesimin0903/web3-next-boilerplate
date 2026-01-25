@@ -1,32 +1,43 @@
 import { create } from "zustand";
 
-export type ModalType = 
-  | "confirm"
-  | "alert"
-  | "custom"
-  | null;
-
-interface ModalData {
+export interface ConfirmModalData {
   title?: string;
   description?: string;
   onConfirm?: () => void;
   onCancel?: () => void;
-  // Add custom data as needed
+}
+
+export interface AlertModalData {
+  title?: string;
+  description?: string;
+}
+
+export interface CustomModalData {
   [key: string]: unknown;
 }
+
+export type ModalType = "confirm" | "alert" | "custom" | null;
+export type ModalData = ConfirmModalData | AlertModalData | CustomModalData | null;
 
 interface ModalState {
   type: ModalType;
   isOpen: boolean;
   data: ModalData;
-  openModal: (type: ModalType, data?: ModalData) => void;
+  openModal: <T extends Exclude<ModalType, null>>(
+    type: T,
+    data: T extends "confirm"
+      ? ConfirmModalData
+      : T extends "alert"
+        ? AlertModalData
+        : CustomModalData
+  ) => void;
   closeModal: () => void;
 }
 
 export const useModalStore = create<ModalState>((set) => ({
   type: null,
   isOpen: false,
-  data: {},
-  openModal: (type, data = {}) => set({ type, isOpen: true, data }),
-  closeModal: () => set({ type: null, isOpen: false, data: {} }),
+  data: null,
+  openModal: (type, data) => set({ type, isOpen: true, data }),
+  closeModal: () => set({ type: null, isOpen: false, data: null }),
 }));
